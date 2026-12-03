@@ -1,0 +1,13 @@
+LC 912: Sort an Array
+Easy Algorithm:
+1. Take the array.
+2. Sort it in ascending order.
+3. Return the sorted array.
+
+class Solution {
+public:
+    vector<int> sortArray(vector<int>& nums) {
+        sort(nums.begin(), nums.end());
+        return nums;
+    }
+};
