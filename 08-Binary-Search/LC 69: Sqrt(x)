@@ -1,0 +1,42 @@
+Pattern:
+Binary Search on Answer
+Easy Algorithm:
+1. Set low = 0 and high = x.
+2. Find the middle number.
+3. If mid * mid == x, return mid.
+4. If mid * mid < x, search right.
+5. Otherwise, search left.
+6. Return high (the integer square root).
+Example / Dry Run:
+x = 8
+
+We need the integer square root.
+- mid = 4 → 4 × 4 = 16 ❌ Too big.
+- mid = 1 → 1 × 1 = 1 ✅ Too small.
+- mid = 2 → 2 × 2 = 4 ✅ Too small.
+- mid = 3 → 3 × 3 = 9 ❌ Too big.
+Answer = 2 ✅
+Short C++ Code:
+class Solution {
+public:
+    int mySqrt(int x) {
+        int low = 0, high = x, ans = 0;
+
+        while (low <= high) {
+            long long mid = low + (high - low) / 2;
+
+            if (mid * mid <= x) {
+                ans = mid;
+                low = mid + 1;
+            }
+            else {
+                high = mid - 1;
+            }
+        }
+        return ans;
+    }
+};
+
+Complexity:
+- Time: O(log x)
+- Space: O(1)
