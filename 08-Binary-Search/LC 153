@@ -1,0 +1,44 @@
+Pattern: Binary Search on Rotated Sorted Array
+Problem
+Given a rotated sorted array with unique elements, find the minimum element.
+Example
+nums = [3,4,5,1,2]
+Output = 1
+
+Algorithm
+1. Find the middle element.
+2. If nums[mid] > nums[right], minimum is on the right.
+3. Otherwise, minimum is at mid or on the left.
+4. Continue until left == right.
+5. Return that element.
+C++ Code
+class Solution {
+public:
+    int findMin(vector<int>& nums) {
+        int l = 0, r = nums.size() - 1;
+
+        while (l < r) {
+            int mid = l + (r - l) / 2;
+
+            if (nums[mid] > nums[r])
+                l = mid + 1;
+            else
+                r = mid;
+        }
+
+        return nums[l];
+    }
+};
+
+Dry Run
+nums = [3,4,5,1,2]
+Left	Mid	Right	Decision
+0	2 (5)	4 (2)	Search right
+3	3 (1)	4 (2)	Search left
+3		3	Minimum = 1
+
+
+Answer: 1
+Complexity
+- Time: O(log n)
+- Space: O(1)
