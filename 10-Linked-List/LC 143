@@ -1,0 +1,44 @@
+class Solution {
+public:
+    void reorderList(ListNode* head) {
+        if (!head || !head->next) return;
+
+        // 1. Find middle
+        ListNode* slow = head;
+        ListNode* fast = head;
+
+        while (fast->next && fast->next->next) {
+            slow = slow->next;
+            fast = fast->next->next;
+        }
+
+        // 2. Split the list
+        ListNode* second = slow->next;
+        slow->next = NULL;
+
+        // 3. Reverse second half
+        ListNode* prev = NULL;
+
+        while (second) {
+            ListNode* next = second->next;
+            second->next = prev;
+            prev = second;
+            second = next;
+        }
+
+        // 4. Merge alternately
+        ListNode* first = head;
+        second = prev;
+
+        while (second) {
+            ListNode* next1 = first->next;
+            ListNode* next2 = second->next;
+
+            first->next = second;
+            second->next = next1;
+
+            first = next1;
+            second = next2;
+        }
+    }
+};
